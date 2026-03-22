@@ -1,14 +1,48 @@
 version: "3.9"
 
 services:
+  api-gateway:
+    build: ./backend/api-gateway
+    ports:
+      - "3000:3000"
+    depends_on:
+      - users-service
+      - orders-service
+    environment:
+      USERS_SERVICE_URL: http://users-service:3001
+      ORDERS_SERVICE_URL: http://orders-service:3002
+
   users-service:
-    build: ./users-service
+    build: ./backend/users-service
     ports:
       - "3001:3001"
     depends_on:
-      - db
+      users-db:
+        condition: service_healthy
+    environment:
+      DB_HOST: users-db
+      DB_USER: postgres
+      DB_PASSWORD: postgres
+      DB_NAME: usersdb
+      JWT_SECRET: changeme_secret
 
-  db:
+  orders-service:
+    build: ./backend/orders-service
+    ports:
+      - "3002:3002"
+    depends_on:
+      orders-db:
+        condition: service_healthy
+      users-service:
+        condition: service_started
+    environment:
+      DB_HOST: orders-db
+      DB_USER: postgres
+      DB_PASSWORD: postgres
+      DB_NAME: ordersdb
+      USERS_SERVICE_URL: http://users-service:3001
+
+  users-db:
     image: postgres:15
     environment:
       POSTGRES_USER: postgres
@@ -17,4 +51,25 @@ services:
     ports:
       - "5432:5432"
     volumes:
-      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+      - ./infrastructure/users-init.sql:/docker-entrypoint-initdb.d/init.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  orders-db:
+    image: postgres:15
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: ordersdb
+    ports:
+      - "5433:5432"
+    volumes:
+      - ./infrastructure/orders-init.sql:/docker-entrypoint-initdb.d/init.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 5

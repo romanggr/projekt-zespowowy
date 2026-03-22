@@ -1,0 +1,134 @@
+<mxfile host="app.diagrams.net" version="21.0.0">
+  <diagram name="Infrastruktura Chmurowa (AWS)" id="cloud">
+    <mxGraphModel dx="1422" dy="762" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="950" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- ── Client ── -->
+        <mxCell id="2" value="&lt;b&gt;Klient&lt;/b&gt;&#xa;Przeglądarka / Mobile" style="shape=mxgraph.network.workstation;html=1;whiteSpace=wrap;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="50" y="380" width="90" height="70" as="geometry" />
+        </mxCell>
+
+        <!-- ── AWS boundary ── -->
+        <mxCell id="3" value="&lt;b style='font-size:14px'&gt;☁ Amazon Web Services (AWS)&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff9e6;strokeColor=#FF9900;verticalAlign=top;fontSize=14;dashed=0;" vertex="1" parent="1">
+          <mxGeometry x="210" y="60" width="1130" height="820" as="geometry" />
+        </mxCell>
+
+        <!-- ── AWS API Gateway ── -->
+        <mxCell id="4" value="&lt;b&gt;AWS API Gateway&lt;/b&gt;&#xa;Punkt wejścia HTTPS&#xa;ograniczenie żądań / SSL" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FF9900;fontColor=#ffffff;strokeColor=#CC7A00;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="250" y="360" width="200" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- ── ECS Fargate cluster ── -->
+        <mxCell id="5" value="&lt;b&gt;AWS ECS (Fargate)&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f0f4ff;strokeColor=#4A90D9;verticalAlign=top;fontSize=13;dashed=1;dashPattern=6 3;" vertex="1" parent="1">
+          <mxGeometry x="520" y="150" width="540" height="520" as="geometry" />
+        </mxCell>
+
+        <!-- api-gateway container -->
+        <mxCell id="6" value="&lt;b&gt;api-gateway&lt;/b&gt;&#xa;port: 3000&#xa;Swagger: /docs" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="590" y="220" width="190" height="75" as="geometry" />
+        </mxCell>
+
+        <!-- users-service container -->
+        <mxCell id="7" value="&lt;b&gt;users-service&lt;/b&gt;&#xa;port: 3001&#xa;rejestracja / logowanie / CRUD" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="540" y="380" width="190" height="75" as="geometry" />
+        </mxCell>
+
+        <!-- orders-service container -->
+        <mxCell id="8" value="&lt;b&gt;orders-service&lt;/b&gt;&#xa;port: 3002&#xa;CRUD + weryfikacja" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d6b656;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="800" y="380" width="190" height="75" as="geometry" />
+        </mxCell>
+
+        <!-- ── AWS RDS ── -->
+        <mxCell id="9" value="&lt;b&gt;AWS RDS&lt;/b&gt;&#xa;PostgreSQL 15&#xa;tabele: users, orders" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;fillColor=#f5f5f5;strokeColor=#FF9900;fontColor=#333333;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1120" y="340" width="180" height="120" as="geometry" />
+        </mxCell>
+
+        <!-- ── AWS ECR ── -->
+        <mxCell id="10" value="&lt;b&gt;AWS ECR&lt;/b&gt;&#xa;Rejestr obrazów Docker&#xa;api-gateway / users / orders" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FF9900;fontColor=#ffffff;strokeColor=#CC7A00;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="540" y="600" width="220" height="75" as="geometry" />
+        </mxCell>
+
+        <!-- ── AWS Secrets Manager ── -->
+        <mxCell id="11" value="&lt;b&gt;AWS Secrets Manager&lt;/b&gt;&#xa;JWT_SECRET&#xa;dane dostępowe do bazy" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FF9900;fontColor=#ffffff;strokeColor=#CC7A00;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1090" y="580" width="200" height="75" as="geometry" />
+        </mxCell>
+
+        <!-- ── AWS CloudWatch ── -->
+        <mxCell id="12" value="&lt;b&gt;AWS CloudWatch&lt;/b&gt;&#xa;Logi i monitorowanie&#xa;wszystkich kontenerów" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FF9900;fontColor=#ffffff;strokeColor=#CC7A00;fontSize:12;" vertex="1" parent="1">
+          <mxGeometry x="800" y="600" width="190" height="75" as="geometry" />
+        </mxCell>
+
+        <!-- ── Edges ── -->
+        <!-- Client → AWS API Gateway -->
+        <mxCell id="20" value="HTTPS" style="edgeStyle=orthogonalEdgeStyle;html=1;fontSize=12;" edge="1" source="2" target="4" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- AWS API Gateway → api-gateway container -->
+        <mxCell id="21" value="HTTP" style="edgeStyle=orthogonalEdgeStyle;html=1;fontSize=11;" edge="1" source="4" target="6" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- api-gateway → users-service -->
+        <mxCell id="22" value="/api/users" style="edgeStyle=orthogonalEdgeStyle;html=1;fontSize=11;" edge="1" source="6" target="7" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- api-gateway → orders-service -->
+        <mxCell id="23" value="/api/orders" style="edgeStyle=orthogonalEdgeStyle;html=1;fontSize=11;" edge="1" source="6" target="8" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- orders-service → users-service -->
+        <mxCell id="24" value="weryfikacja użytkownika" style="edgeStyle=orthogonalEdgeStyle;html=1;fontSize=11;dashed=1;strokeColor=#d6b656;" edge="1" source="8" target="7" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- users-service → RDS -->
+        <mxCell id="25" value="SQL" style="edgeStyle=orthogonalEdgeStyle;html=1;fontSize=11;entryX=0;entryY=0.4;entryDx=0;entryDy=0;" edge="1" source="7" target="9" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- orders-service → RDS -->
+        <mxCell id="26" value="SQL" style="edgeStyle=orthogonalEdgeStyle;html=1;fontSize=11;entryX=0;entryY=0.6;entryDx=0;entryDy=0;" edge="1" source="8" target="9" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- ECR → containers (dashed pull) -->
+        <mxCell id="27" value="pobieranie obrazu" style="edgeStyle=orthogonalEdgeStyle;html=1;fontSize=10;dashed=1;strokeColor=#4A90D9;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" source="10" target="6" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Secrets → services -->
+        <mxCell id="28" value="zmienne środowiskowe" style="edgeStyle=orthogonalEdgeStyle;html=1;fontSize=10;dashed=1;strokeColor=#CC7A00;" edge="1" source="11" target="7" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- CloudWatch monitors services -->
+        <mxCell id="29" value="logs" style="edgeStyle=orthogonalEdgeStyle;html=1;fontSize=10;dashed=1;strokeColor=#CC7A00;" edge="1" source="12" target="8" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- ── AWS Services table ── -->
+        <mxCell id="40" value="&lt;b&gt;Podsumowanie usług AWS&lt;/b&gt;" style="swimlane;startSize=28;fillColor=#fff9e6;strokeColor=#FF9900;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="230" y="720" width="840" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="41" value="AWS API Gateway — Publiczny punkt wejścia HTTPS, ograniczanie żądań, terminacja SSL" style="text;html=1;align=left;fontSize=11;" vertex="1" parent="40">
+          <mxGeometry x="10" y="32" width="820" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="42" value="AWS ECS Fargate — Bezserwerowe środowisko uruchomieniowe kontenerów (api-gateway, users-service, orders-service)" style="text;html=1;align=left;fontSize=11;" vertex="1" parent="40">
+          <mxGeometry x="10" y="54" width="820" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="43" value="AWS RDS (PostgreSQL 15) — Zarządzana relacyjna baza danych, zastępuje lokalny kontener Docker" style="text;html=1;align=left;fontSize=11;" vertex="1" parent="40">
+          <mxGeometry x="10" y="76" width="820" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="44" value="AWS ECR — Prywatny rejestr obrazów Docker | AWS Secrets Manager — JWT i dane dostępowe do bazy | AWS CloudWatch — Logi" style="text;html=1;align=left;fontSize=11;" vertex="1" parent="40">
+          <mxGeometry x="10" y="98" width="820" height="18" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,92 @@
+<mxfile host="app.diagrams.net" version="21.0.0">
+  <diagram name="Model Danych (ERD)" id="erd">
+    <mxGraphModel dx="1422" dy="762" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1100" pageHeight="700" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- ══ users table ══ -->
+        <mxCell id="u0" value="users" style="swimlane;startSize=32;fontStyle=1;fontSize=14;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="80" y="100" width="300" height="224" as="geometry" />
+        </mxCell>
+        <!-- rows inside users -->
+        <mxCell id="u1" value="🔑 id : SERIAL (PK)" style="text;html=1;strokeColor=#6c8ebf;fillColor=#dae8fc;align=left;verticalAlign=middle;spacingLeft=8;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=12;" vertex="1" parent="u0">
+          <mxGeometry y="32" width="300" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="u2" value="name : VARCHAR(100)" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=12;" vertex="1" parent="u0">
+          <mxGeometry y="64" width="300" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="u3" value="email : VARCHAR(100) UNIQUE" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=12;" vertex="1" parent="u0">
+          <mxGeometry y="96" width="300" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="u4" value="password : VARCHAR(255)" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=12;" vertex="1" parent="u0">
+          <mxGeometry y="128" width="300" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="u5" value="role : VARCHAR(50)  DEFAULT 'user'" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=12;" vertex="1" parent="u0">
+          <mxGeometry y="160" width="300" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="u6" value="created_at : TIMESTAMP  DEFAULT NOW()" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=12;" vertex="1" parent="u0">
+          <mxGeometry y="192" width="300" height="32" as="geometry" />
+        </mxCell>
+
+        <!-- ══ orders table ══ -->
+        <mxCell id="o0" value="orders" style="swimlane;startSize=32;fontStyle=1;fontSize=14;fillColor=#ffe6cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="680" y="100" width="310" height="224" as="geometry" />
+        </mxCell>
+        <!-- rows inside orders -->
+        <mxCell id="o1" value="🔑 id : SERIAL (PK)" style="text;html=1;strokeColor=#d6b656;fillColor=#ffe6cc;align=left;verticalAlign=middle;spacingLeft=8;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=12;" vertex="1" parent="o0">
+          <mxGeometry y="32" width="310" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="o2" value="🔗 user_id : INTEGER (FK → users.id)" style="text;html=1;strokeColor=#d6b656;fillColor=#fff2cc;align=left;verticalAlign=middle;spacingLeft=8;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=12;" vertex="1" parent="o0">
+          <mxGeometry y="64" width="310" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="o3" value="product : VARCHAR(200) NOT NULL" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=12;" vertex="1" parent="o0">
+          <mxGeometry y="96" width="310" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="o4" value="quantity : INTEGER  DEFAULT 1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=12;" vertex="1" parent="o0">
+          <mxGeometry y="128" width="310" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="o5" value="status : VARCHAR(50)  DEFAULT 'pending'" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=12;" vertex="1" parent="o0">
+          <mxGeometry y="160" width="310" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="o6" value="created_at : TIMESTAMP  DEFAULT NOW()" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=12;" vertex="1" parent="o0">
+          <mxGeometry y="192" width="310" height="32" as="geometry" />
+        </mxCell>
+
+        <!-- ══ Relationship: users 1 → N orders ══ -->
+        <mxCell id="r1" value="1" style="edgeStyle=entityRelationEdgeStyle;html=1;fontSize=13;endArrow=ERmanyToOne;startArrow=ERmandOne;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#555555;" edge="1" source="u1" target="o2" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="480" y="148" />
+              <mxPoint x="480" y="180" />
+              <mxPoint x="580" y="180" />
+              <mxPoint x="580" y="148" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- ══ Cardinality labels ══ -->
+        <mxCell id="c1" value="1" style="text;html=1;align=center;fontSize=14;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="394" y="140" width="30" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="c2" value="N" style="text;html=1;align=center;fontSize=14;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="648" y="140" width="30" height="20" as="geometry" />
+        </mxCell>
+
+        <!-- ══ Cascade note ══ -->
+        <mxCell id="n1" value="PRZY USUNIĘCIU KASKADOWO (ON DELETE CASCADE)" style="text;html=1;align=center;fontSize=11;fontColor=#888888;fontStyle=2;" vertex="1" parent="1">
+          <mxGeometry x="390" y="260" width="290" height="20" as="geometry" />
+        </mxCell>
+
+        <!-- ══ Status values note ══ -->
+        <mxCell id="n2" value="&lt;b&gt;wartości statusu:&lt;/b&gt; pending | shipped | completed | cancelled" style="text;html=1;align=left;fontSize=11;fontColor=#555555;" vertex="1" parent="1">
+          <mxGeometry x="680" y="340" width="310" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="n3" value="&lt;b&gt;wartości roli:&lt;/b&gt; user | admin" style="text;html=1;align=left;fontSize=11;fontColor=#555555;" vertex="1" parent="1">
+          <mxGeometry x="80" y="340" width="300" height="20" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

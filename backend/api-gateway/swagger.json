@@ -1,0 +1,223 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "MicroShop API",
+    "version": "1.0.0",
+    "description": "API Gateway systemu MicroShop — users-service i orders-service"
+  },
+  "servers": [{ "url": "http://localhost:3000" }],
+  "tags": [
+    { "name": "Auth", "description": "Rejestracja i logowanie" },
+    { "name": "Users", "description": "Zarządzanie użytkownikami" },
+    { "name": "Orders", "description": "Zarządzanie zamówieniami" }
+  ],
+  "paths": {
+    "/api/users/login": {
+      "post": {
+        "tags": ["Auth"],
+        "summary": "Login and receive JWT token",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/LoginInput" }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "JWT token", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/LoginResponse" } } } },
+          "401": { "description": "Invalid credentials" }
+        }
+      }
+    },
+    "/api/users": {
+      "get": {
+        "tags": ["Users"],
+        "summary": "Pobierz wszystkich użytkowników",
+        "responses": {
+          "200": { "description": "Lista użytkowników", "content": { "application/json": { "schema": { "type": "array", "items": { "$ref": "#/components/schemas/UserPublic" } } } } }
+        }
+      },
+      "post": {
+        "tags": ["Auth"],
+        "summary": "Rejestracja nowego użytkownika",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/RegisterInput" }
+            }
+          }
+        },
+        "responses": {
+          "201": { "description": "Użytkownik utworzony", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/UserPublic" } } } },
+          "400": { "description": "Brakujące pola" },
+          "409": { "description": "Adres e-mail już jest w użyciu" }
+        }
+      }
+    },
+    "/api/users/{id}": {
+      "get": {
+        "tags": ["Users"],
+        "summary": "Get user by ID",
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }],
+        "responses": {
+          "200": { "description": "User", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/UserPublic" } } } },
+          "404": { "description": "User not found" }
+        }
+      },
+      "put": {
+        "tags": ["Users"],
+        "summary": "Update user",
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }],
+        "requestBody": {
+          "content": { "application/json": { "schema": { "$ref": "#/components/schemas/UpdateUserInput" } } }
+        },
+        "responses": {
+          "200": { "description": "Updated user" },
+          "404": { "description": "User not found" }
+        }
+      },
+      "delete": {
+        "tags": ["Users"],
+        "summary": "Delete user",
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }],
+        "responses": {
+          "200": { "description": "User deleted" },
+          "404": { "description": "User not found" }
+        }
+      }
+    },
+    "/api/orders": {
+      "get": {
+        "tags": ["Orders"],
+        "summary": "Get all orders",
+        "responses": {
+          "200": { "description": "List of orders", "content": { "application/json": { "schema": { "type": "array", "items": { "$ref": "#/components/schemas/Order" } } } } }
+        }
+      },
+      "post": {
+        "tags": ["Orders"],
+        "summary": "Create a new order",
+        "requestBody": {
+          "required": true,
+          "content": { "application/json": { "schema": { "$ref": "#/components/schemas/CreateOrderInput" } } }
+        },
+        "responses": {
+          "201": { "description": "Order created" },
+          "400": { "description": "Missing fields or user not found" },
+          "503": { "description": "Users service unavailable" }
+        }
+      }
+    },
+    "/api/orders/{id}": {
+      "get": {
+        "tags": ["Orders"],
+        "summary": "Get order by ID",
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }],
+        "responses": {
+          "200": { "description": "Order", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Order" } } } },
+          "404": { "description": "Order not found" }
+        }
+      },
+      "put": {
+        "tags": ["Orders"],
+        "summary": "Update order status",
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }],
+        "requestBody": {
+          "content": { "application/json": { "schema": { "$ref": "#/components/schemas/UpdateOrderInput" } } }
+        },
+        "responses": {
+          "200": { "description": "Updated order" },
+          "400": { "description": "Invalid status" },
+          "404": { "description": "Order not found" }
+        }
+      },
+      "delete": {
+        "tags": ["Orders"],
+        "summary": "Delete order",
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }],
+        "responses": {
+          "200": { "description": "Order deleted" },
+          "404": { "description": "Order not found" }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "RegisterInput": {
+        "type": "object",
+        "required": ["name", "email", "password"],
+        "properties": {
+          "name": { "type": "string", "example": "Jan Kowalski" },
+          "email": { "type": "string", "example": "jan@example.com" },
+          "password": { "type": "string", "example": "password123" },
+          "role": { "type": "string", "enum": ["user", "admin"], "default": "user" }
+        }
+      },
+      "LoginInput": {
+        "type": "object",
+        "required": ["email", "password"],
+        "properties": {
+          "email": { "type": "string", "example": "jan@example.com" },
+          "password": { "type": "string", "example": "password123" }
+        }
+      },
+      "LoginResponse": {
+        "type": "object",
+        "properties": {
+          "token": { "type": "string" },
+          "user": { "$ref": "#/components/schemas/UserPublic" }
+        }
+      },
+      "UserPublic": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "integer" },
+          "name": { "type": "string" },
+          "email": { "type": "string" },
+          "role": { "type": "string" },
+          "created_at": { "type": "string", "format": "date-time" }
+        }
+      },
+      "UpdateUserInput": {
+        "type": "object",
+        "properties": {
+          "name": { "type": "string" },
+          "email": { "type": "string" }
+        }
+      },
+      "Order": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "integer" },
+          "user_id": { "type": "integer" },
+          "product": { "type": "string" },
+          "quantity": { "type": "integer" },
+          "status": { "type": "string", "enum": ["pending", "shipped", "completed", "cancelled"] },
+          "created_at": { "type": "string", "format": "date-time" },
+          "user_name": { "type": "string" },
+          "user_email": { "type": "string" }
+        }
+      },
+      "CreateOrderInput": {
+        "type": "object",
+        "required": ["user_id", "product"],
+        "properties": {
+          "user_id": { "type": "integer" },
+          "product": { "type": "string" },
+          "quantity": { "type": "integer", "default": 1 }
+        }
+      },
+      "UpdateOrderInput": {
+        "type": "object",
+        "properties": {
+          "status": { "type": "string", "enum": ["pending", "shipped", "completed", "cancelled"] },
+          "product": { "type": "string" },
+          "quantity": { "type": "integer" }
+        }
+      }
+    }
+  }
+}
